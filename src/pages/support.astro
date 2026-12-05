@@ -1,6 +1,6 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import { url } from '../config';
+import { SITE, url } from '../config';
 
 const faqs = [
   ['Which devices are supported?', 'Desk is made for iPhone and iPad (iOS 17 or later) and for Android.'],
@@ -39,7 +39,8 @@ const usage = [
     <div class="wrap">
       <p class="eyebrow">Support</p>
       <h1>How can we help?</h1>
-      <p class="lead">Find answers about capturing receipts, extraction, backup and exports. We do not have a published contact channel on this site yet.</p>
+      <p class="lead">Find answers about capturing receipts, extraction, backup and exports.</p>
+      {SITE.supportFormUrl && <p><a class="btn btn-primary" href={SITE.supportFormUrl} target="_blank" rel="noopener noreferrer">Submit a query</a></p>}
     </div>
   </section>
 
@@ -75,7 +76,10 @@ const usage = [
           </article>
         ))}
       </div>
-      <p class="note">Need more help? A support contact has not been published yet. See the <a href={url('/privacy-policy')}>Privacy Policy</a> for how your data is handled.</p>
+      <p class="note">
+        {SITE.supportFormUrl && <>Need more help? <a href={SITE.supportFormUrl} target="_blank" rel="noopener noreferrer">Submit a query</a> through our Google Form. </>}
+        See the <a href={url('/privacy-policy')}>Privacy Policy</a> for how your data is handled.
+      </p>
     </div>
   </section>
 </MainLayout>
