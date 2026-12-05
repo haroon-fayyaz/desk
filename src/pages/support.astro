@@ -3,23 +3,24 @@ import MainLayout from '../layouts/MainLayout.astro';
 import { url } from '../config';
 
 const faqs = [
+  ['Which devices are supported?', 'Desk is made for iPhone and iPad (iOS 17 or later) and for Android.'],
   ['Do I need an account?', 'No. You can capture, view, edit, search and export receipts without signing in. If you decline sign-in, your data stays on your device.'],
-  ['Does Receiptly work offline?', 'Yes. Capture, viewing, editing, search and local export work without a network connection. The original file is saved on your device before extraction begins.'],
+  ['Does Desk work offline?', 'Yes. Capture, viewing, editing, search and local export work without a network connection. The original file is saved on your device before extraction begins.'],
   ['What happens when I reach the free scan limit?', 'The free plan includes 10 automatic scans per month. When you reach the limit, automatic extraction pauses. You can still capture receipts, enter details by hand, view your library, export CSV and make a full backup.'],
   ['Will extraction overwrite my edits?', 'No. If you edit a field, running extraction again keeps your version.'],
   ['Why is a field highlighted?', 'Fields the app is less than 80% confident about are highlighted so you can check them. A receipt is also marked for review when subtotal plus tax is not within 2% of the total.'],
   ['What does “total” mean?', 'The total is the final amount paid, not the tax amount.'],
   ['What happens with duplicate receipts?', 'The app asks whether to keep or merge a possible duplicate. It does not delete anything silently.'],
   ['Are CSV export and backup free?', 'Yes. CSV export and full ZIP backup stay available on the free plan.'],
-  ['Does a failed backup affect my receipts?', 'No. Your local data stays intact if a backup fails. A new Google Drive backup is verified before an earlier cloud backup is replaced.'],
+  ['Does a failed backup affect my receipts?', 'No. Your local data stays intact if a backup fails. A new cloud backup is verified before an earlier cloud backup is replaced.'],
   ['What does restore do with receipts I already have?', 'Restore skips receipts whose IDs already exist on the device.'],
-  ['Is Receiptly tax advice?', 'No. Receiptly helps you organize records. Deductibility settings are defaults, not advice. Check your numbers with a qualified tax professional.'],
+  ['Is Desk tax advice?', 'No. Desk helps you organize records. Deductibility settings are defaults, not advice. Check your numbers with a qualified tax professional.'],
 ];
 
 const fixes = [
-  ['A receipt was not extracted', ['Check whether you have reached the 10 automatic scans for the month. Extraction pauses at the limit, but you can enter details by hand.', 'Extraction needs a network connection. Capture still works offline, so you can retry later.']],
+  ['A receipt was not extracted', ['Check whether you have reached the 10 automatic scans for the month. Extraction pauses at the limit, but you can enter details by hand.', 'Extraction runs on your device. Retake the photo flat and in good light, or enter the details by hand.']],
   ['A field looks wrong', ['Open the receipt and edit the field. Your edit is kept if you run extraction again.', 'Highlighted fields are the ones to check first.']],
-  ['The camera does not open', ['Make sure camera permission is allowed for Receiptly in your Android settings.', 'You can also import an existing file instead.']],
+  ['The camera does not open', ['Make sure camera permission is allowed for Desk in your device settings.', 'You can also import an existing file instead.']],
   ['Moving to a new phone', ['Make a full backup before you switch, and keep the file somewhere safe.', 'Back up before uninstalling. Without a backup, data stored only on the device cannot be recovered.']],
 ];
 
@@ -32,7 +33,7 @@ const usage = [
 ---
 <MainLayout
   title="Support"
-  description="Answers to common Receiptly questions: offline use, free scans, edits, duplicates, backup and restore, with basic troubleshooting steps."
+  description="Answers to common Desk questions: offline use, free scans, edits, duplicates, backup and restore, with basic troubleshooting steps."
 >
   <section class="top">
     <div class="wrap">

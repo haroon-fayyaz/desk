@@ -4,5 +4,5 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   output: 'static',
   site: 'https://haroon-fayyaz.github.io',
-  base: '/receiptly',
+  base: '/desk',
 });

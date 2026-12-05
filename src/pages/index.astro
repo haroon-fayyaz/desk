@@ -8,10 +8,25 @@ import library from '../assets/screens/05-library.png';
 import detail from '../assets/screens/06-detail.png';
 import reports from '../assets/screens/07-reports.png';
 import priv from '../assets/screens/02-private.png';
+import iosDesk from '../assets/screens/ios/01-overview-dashboard.png';
+import iosReview from '../assets/screens/ios/03-needs-review.png';
+import iosReports from '../assets/screens/ios/07-reports-export.png';
+import iosTrips from '../assets/screens/ios/08-mileage-trips.png';
+
+const iosShots = [
+  [iosDesk, 'iPhone overview with monthly spending and recent receipts', 'Desk'],
+  [iosReview, 'iPhone receipt with uncertain fields highlighted', 'Review'],
+  [iosReports, 'iPhone export options marked Free or Pro', 'Reports'],
+  [iosTrips, 'iPhone mileage trips with totals', 'Trips'],
+];
+const stores = [
+  [SITE.appStoreUrl, 'Download on the App Store'],
+  [SITE.playStoreUrl, 'Get it on Google Play'],
+].filter(([href]) => href);
 
 const features = [
   ['Capture or import', 'Photograph a receipt with the camera or import an existing file. The original is saved on your device before anything else happens.'],
-  ['Automatic extraction', 'Receipt details are read for you. Fields the app is unsure about are highlighted so you can check them, and a total that does not match its parts is flagged for review.'],
+  ['Automatic extraction', 'Receipt details are read for you, on your device. Fields the app is unsure about are highlighted so you can check them, and a total that does not match its parts is flagged for review.'],
   ['Your edits are kept', 'Correct any field by hand. Running extraction again never overwrites what you changed.'],
   ['Searchable library', 'Browse and search every receipt in one place, even without a connection.'],
   ['Categories and deductibility', 'Sort receipts into categories and mark what is deductible. Categories and defaults come from your country’s data pack.'],
@@ -36,17 +51,17 @@ const shots = [
 ---
 <MainLayout
   title="Receipt tracker for freelancers and small businesses"
-  description="Receiptly is a local-first receipt manager. Capture receipts offline, organize them by category and client, and export to CSV for bookkeeping and tax time."
+  description="Desk is a local-first receipt manager. Capture receipts offline, organize them by category and client, and export to CSV for bookkeeping and tax time."
 >
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="copy">
-        <p class="eyebrow">Receipt manager for freelancers and small businesses</p>
+        <p class="eyebrow">Receipt manager for iPhone, iPad and Android</p>
         <h1>Receipts organized all year. Tax time in one export.</h1>
         <p class="lead">Capture receipts, sort them by category, client and project, and export clean records for your bookkeeping. Your data stays on your device, and you do not need an account.</p>
         <div class="cta">
-          {SITE.playStoreUrl && <a class="btn btn-primary" href={SITE.playStoreUrl}>Get it on Google Play</a>}
-          <a class={`btn ${SITE.playStoreUrl ? 'btn-ghost' : 'btn-primary'}`} href="#how">See how it works</a>
+          {stores.map(([href, label]) => <a class="btn btn-primary" href={href}>{label}</a>)}
+          <a class={`btn ${stores.length ? 'btn-ghost' : 'btn-primary'}`} href="#how">See how it works</a>
         </div>
         <ul class="pills" aria-label="Highlights">
           <li>Works offline</li>
@@ -55,7 +70,7 @@ const shots = [
         </ul>
       </div>
       <div class="visual">
-        <div class="v-main"><Phone src={desk} alt="Receiptly home screen showing a summary of your receipts" width={290} loading="eager" /></div>
+        <div class="v-main"><Phone src={desk} alt="Desk home screen showing a summary of your receipts" width={290} loading="eager" /></div>
         <div class="v-side"><Phone src={add} alt="Add screen with options to scan or import a receipt" width={220} loading="eager" /></div>
       </div>
     </div>
@@ -83,7 +98,7 @@ const shots = [
           <li>Capture, view, edit, search and export all work without a network connection.</li>
           <li>No sign-in is required to use the app. Declining sign-in keeps your data on the device.</li>
           <li>Receipt contents are never sent to product analytics, and you can opt out of analytics.</li>
-          <li>Optional Google Drive backup, only if you choose to sign in.</li>
+          <li>Optional backup to your own cloud storage: iCloud Drive on iPhone and iPad, Google Drive on Android.</li>
         </ul>
         <p class="small">See the <a href={url('/privacy-policy')}>Privacy Policy</a> for details.</p>
       </div>
@@ -105,7 +120,14 @@ const shots = [
   <section class="sec alt" id="screens">
     <div class="wrap">
       <p class="eyebrow">Inside the app</p>
-      <h2>A look at Receiptly</h2>
+      <h2>A look at Desk</h2>
+      <h3 class="os">iPhone and iPad</h3>
+      <div class="gallery">
+        {iosShots.map(([src, alt, cap]) => (
+          <figure><Phone src={src} alt={alt} width={230} /><figcaption>{cap}</figcaption></figure>
+        ))}
+      </div>
+      <h3 class="os">Android</h3>
       <div class="gallery">
         {shots.map(([src, alt, cap]) => (
           <figure><Phone src={src} alt={alt} width={230} /><figcaption>{cap}</figcaption></figure>
@@ -119,12 +141,12 @@ const shots = [
       <h2>Ready to tidy up your receipts?</h2>
       <p>Keep your records organized now, so tax time is just an export.</p>
       <div class="cta c">
-        {SITE.playStoreUrl
-          ? <a class="btn btn-light" href={SITE.playStoreUrl}>Get it on Google Play</a>
+        {stores.length
+          ? stores.map(([href, label]) => <a class="btn btn-light" href={href}>{label}</a>)
           : <a class="btn btn-light" href="#features">Review the features</a>}
         <a class="btn btn-line" href={url('/support')}>Visit support</a>
       </div>
-      <p class="disc">Receiptly helps you organize records. It does not provide tax advice.</p>
+      <p class="disc">Desk helps you organize records. It does not provide tax advice.</p>
     </div>
   </section>
 </MainLayout>
@@ -144,6 +166,7 @@ const shots = [
   .sec{padding:88px 0}
   .alt{background:var(--tint);border-block:1px solid var(--line)}
   .sec h2{margin:14px 0 40px;max-width:22ch}
+  .os{margin:32px 0 20px;text-align:center}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);display:grid;gap:8px;align-content:start}
   .card p{color:var(--muted);font-size:.97rem}
